@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Contact — The Golden Academy{% endblock %}
+{% block content %}
+
+<div class="hero" style="background-image:url('{% static "images/contact-school.png" %}');">
+    <span class="hero-badge">Get in Touch</span>
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you. Reach out anytime.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
+
+    <!-- CONTACT FORM -->
+    <div class="card form-wrapper" style="margin:0;">
+        <h3 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1.4rem;margin-bottom:6px;">Send a Message</h3>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:24px;">Fill the form and we'll reply within 24 hours.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                Send Message →
+            </button>
+        </form>
+    </div>
+
+    <!-- INFO -->
+    <div>
+        <div class="card contact-card" style="margin-bottom:16px;">
+            <div class="contact-icon">📧</div>
+            <div><h4>Email</h4><p>info@goldenacademy.edu.bd</p></div>
+        </div>
+        <div class="card contact-card" style="margin-bottom:16px;">
+            <div class="contact-icon">📞</div>
+            <div><h4>Phone</h4><p>+880-1700-000000</p></div>
+        </div>
+        <div class="card contact-card" style="margin-bottom:16px;">
+            <div class="contact-icon">📍</div>
+            <div><h4>Address</h4><p>Campus Road, Dhaka, Bangladesh</p></div>
+        </div>
+        <div class="card contact-card">
+            <div class="contact-icon">🕐</div>
+            <div><h4>Office Hours</h4><p>Sun–Thu: 8:00 AM – 4:00 PM</p></div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;margin-top:32px;">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.90265843819!2d90.3741778!3d23.7461!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDQ0JzQ2LjAiTiA5MMKwMjInMjcuMCJF!5e0!3m2!1sen!2sbd!4v1600000000000!5m2!1sen!2sbd"
+        width="100%" height="300" style="border:0;display:block;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+{% endblock %}

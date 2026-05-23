@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About — The Golden Academy{% endblock %}
+
+{% block content %}
+
+<div class="hero" style="background-image:url('{% static "images/about-school.png" %}');">
+    <span class="hero-badge">Our Story</span>
+    <h1>About The Golden Academy</h1>
+    <p>Rooted in values. Driven by excellence.</p>
+</div>
+
+<div class="grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 0;">
+
+    <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>We provide quality education for Grades 6–10 through modern learning methods, strong moral values, and a nurturing environment that helps every child thrive.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>Our Vision</h3>
+        <p>To become a leading international school recognized for creativity, discipline, and innovation — producing tomorrow's leaders today.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">📜</div>
+        <h3>Our History</h3>
+        <p>Founded in 2010, The Golden Academy began with just 80 students. Today, we proudly serve over 1,200 students with a team of 60+ dedicated educators.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">💎</div>
+        <h3>Our Values</h3>
+        <p>Integrity, excellence, respect, and community — these four pillars guide everything we do, from the classroom to the playground and beyond.</p>
+    </div>
+
+</div>
+
+<!-- STATS BAR -->
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:40px;margin-bottom:8px;">
+    {% for stat in stats_data %}
+    <div style="background:var(--white);padding:32px 20px;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--gold);">{{ stat.value }}</div>
+        <div style="font-size:0.88rem;color:var(--muted);margin-top:4px;">{{ stat.label }}</div>
+    </div>
+    {% empty %}
+    <div style="background:var(--white);padding:32px 20px;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--gold);">1,200+</div>
+        <div style="font-size:0.88rem;color:var(--muted);margin-top:4px;">Students Enrolled</div>
+    </div>
+    <div style="background:var(--white);padding:32px 20px;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--gold);">60+</div>
+        <div style="font-size:0.88rem;color:var(--muted);margin-top:4px;">Expert Educators</div>
+    </div>
+    <div style="background:var(--white);padding:32px 20px;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--gold);">15+</div>
+        <div style="font-size:0.88rem;color:var(--muted);margin-top:4px;">Years of Excellence</div>
+    </div>
+    <div style="background:var(--white);padding:32px 20px;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--gold);">100%</div>
+        <div style="font-size:0.88rem;color:var(--muted);margin-top:4px;">Pass Rate</div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

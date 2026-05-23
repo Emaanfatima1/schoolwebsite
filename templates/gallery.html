@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Gallery — The Golden Academy{% endblock %}
+{% block content %}
+
+<div class="hero" style="background-image:url('{% static "images/features-school.png" %}');">
+    <span class="hero-badge">Campus Life</span>
+    <h1>School Gallery</h1>
+    <p>Moments from our vibrant school community.</p>
+</div>
+
+{% if images %}
+<div class="gallery-grid">
+{% for img in images %}
+<div class="gallery-item" onclick="openLightbox('{{ img.image.url }}', '{{ img.title }}')">
+    <img src="{{ img.image.url }}" alt="{{ img.title }}" loading="lazy">
+    <div class="gallery-overlay">
+        <h4>{{ img.title }}</h4>
+    </div>
+</div>
+{% endfor %}
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+</div>
+
+<script>
+function openLightbox(url, title) {
+    document.getElementById('lightbox-img').src = url;
+    document.getElementById('lightbox-caption').textContent = title;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+</script>
+
+{% else %}
+<div class="card" style="text-align:center;padding:60px 28px;">
+    <div style="font-size:3rem;margin-bottom:16px;">🖼️</div>
+    <h3>Gallery Coming Soon</h3>
+    <p style="color:var(--muted);margin:8px 0 20px;">Add photos from the admin panel.</p>
+    <a href="/admin/website/gallery/add/" class="btn btn-primary">Add Photos →</a>
+</div>
+{% endif %}
+
+{% endblock %}

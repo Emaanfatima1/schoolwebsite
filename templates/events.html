@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Events — The Golden Academy{% endblock %}
+{% block content %}
+
+<div class="hero" style="background-image:url('{% static "images/features-school.png" %}');">
+    <span class="hero-badge">School Calendar</span>
+    <h1>Events & Activities</h1>
+    <p>Stay updated with what's happening at Golden Academy.</p>
+</div>
+
+<div class="grid">
+{% for event in events %}
+<div class="card event-card">
+    {% if event.image %}
+    <img src="{{ event.image.url }}" alt="{{ event.title }}" style="width:100%;border-radius:10px;margin-bottom:14px;aspect-ratio:16/9;object-fit:cover;">
+    {% endif %}
+    <div class="event-date-badge">{{ event.date|date:"M d, Y" }}</div>
+    <h3>{{ event.title }}</h3>
+    <p>{{ event.description|truncatechars:120 }}</p>
+    {% if event.location %}
+    <p style="font-size:0.85rem;margin-top:10px;color:var(--muted);">📍 {{ event.location }}</p>
+    {% endif %}
+</div>
+{% empty %}
+<div class="card" style="grid-column:1/-1;text-align:center;padding:60px 28px;">
+    <div style="font-size:3rem;margin-bottom:16px;">📅</div>
+    <h3>No events yet</h3>
+    <p style="color:var(--muted);margin:8px 0 20px;">Events will appear here once added.</p>
+    <a href="/admin/website/event/add/" class="btn btn-primary">Add Event →</a>
+</div>
+{% endfor %}
+</div>
+
+{% endblock %}

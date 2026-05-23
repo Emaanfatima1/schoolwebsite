@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home — The Golden Academy{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="hero" style="background-image:url('{% static "images/hero-school.png" %}');">
+    <span class="hero-badge">Est. 2010 · Dhaka, Bangladesh</span>
+    <h1>Welcome to The Golden Academy</h1>
+    <p>Inspiring minds, shaping futures — excellence in every classroom.</p>
+    <br>
+    <a href="{% url 'admissions' %}" class="btn btn-gold" style="margin-top:8px;">
+        Apply Now →
+    </a>
+</div>
+
+<!-- FEATURES -->
+<h2>Why Choose Us</h2>
+
+<div class="grid">
+
+    <div class="card">
+        <div class="card-icon">🎓</div>
+        <h3>Quality Education</h3>
+        <p>Best-in-class learning environment for Grades 6–10, guided by a structured national curriculum.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🔬</div>
+        <h3>Modern Labs</h3>
+        <p>State-of-the-art computer and science laboratories designed for hands-on practical learning.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">👩‍🏫</div>
+        <h3>Expert Teachers</h3>
+        <p>Highly qualified, trained, and caring staff dedicated to every student's growth and success.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🏆</div>
+        <h3>Award-Winning</h3>
+        <p>Recognized as a leading institution in the district for academic and co-curricular excellence.</p>
+    </div>
+
+</div>
+
+<!-- NEWS -->
+<h2>Latest News</h2>
+
+<div class="grid">
+    {% for item in news %}
+    <div class="card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:10px;">{{ item.created_at|date:"M d, Y" }}</p>
+    </div>
+    {% empty %}
+    <div class="card">
+        <h3>Admissions Open 2026</h3>
+        <p>Applications are now open for the new academic session. Apply early to secure your seat.</p>
+    </div>
+    <div class="card">
+        <h3>Annual Sports Week</h3>
+        <p>Our Annual Sports & Culture Week will be held next month. All students are encouraged to participate.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- ACHIEVEMENTS -->
+<h2>Achievements</h2>
+
+<div class="grid">
+    {% for a in achievements %}
+    <div class="card">
+        <div class="card-icon">🥇</div>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.description }}</p>
+    </div>
+    {% empty %}
+    <div class="card">
+        <div class="card-icon">🥇</div>
+        <h3>Best School Award</h3>
+        <p>Proud recipient of the District Education Excellence Award for three consecutive years.</p>
+    </div>
+    <div class="card">
+        <div class="card-icon">🌟</div>
+        <h3>100% Pass Rate</h3>
+        <p>All graduating students achieved passing marks in national examinations last session.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- CTA -->
+<div class="card" style="text-align:center;padding:48px 28px;background:linear-gradient(135deg,var(--navy),var(--navy-mid));">
+    <h3 style="font-family:'Playfair Display',serif;color:var(--gold);font-size:1.8rem;margin-bottom:10px;">Ready to Join Us?</h3>
+    <p style="color:rgba(255,255,255,0.8);margin-bottom:24px;">Applications are open for the 2026 session. Limited seats available.</p>
+    <a href="{% url 'admissions' %}" class="btn btn-gold">Start Your Application →</a>
+</div>
+
+{% endblock %}

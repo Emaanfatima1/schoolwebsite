@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Admissions Dashboard — The Golden Academy{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>Dashboard</h3>
+        <a href="{% url 'admissions_list' %}">📋 All Applications</a>
+        <a href="{% url 'admissions' %}">➕ New Admission</a>
+        <a href="/admin/">⚙ Admin Panel</a>
+        <a href="{% url 'home' %}">🏠 Back to Site</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="dash-header">
+            <div>
+                <h2>Admissions Dashboard</h2>
+                <p style="color:var(--muted);font-size:0.9rem;margin-top:4px;">All submitted applications</p>
+            </div>
+            <span class="stat-pill">{{ admissions|length }} Application{{ admissions|length|pluralize }}</span>
+        </div>
+
+        {% if admissions %}
+        <div class="grid">
+            {% for a in admissions %}
+            <div class="card">
+                <h3>{{ a.full_name }}</h3>
+
+                <p style="margin:8px 0 4px;"><b>📧</b> {{ a.email }}</p>
+                <p><b>📞</b> {{ a.phone }}</p>
+
+                {% if a.date_of_birth %}
+                <p style="font-size:0.88rem;color:var(--muted);margin-top:6px;">
+                    🎂 DOB: {{ a.date_of_birth }}
+                </p>
+                {% endif %}
+
+                <div style="margin-top:12px;">
+                    <span class="badge badge-gold">{{ a.course }}</span>
+                    <span class="badge">{{ a.gender }}</span>
+                </div>
+
+                {% if a.message %}
+                <p style="margin-top:12px;font-size:0.88rem;color:var(--muted);
+                          border-top:1px solid var(--border);padding-top:10px;">
+                    {{ a.message|truncatechars:100 }}
+                </p>
+                {% endif %}
+
+                <p style="font-size:0.78rem;color:var(--muted);margin-top:10px;">
+                    Submitted: {{ a.created_at|date:"M d, Y · H:i" }}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="card" style="text-align:center;padding:60px 28px;">
+            <div style="font-size:3rem;margin-bottom:16px;">📭</div>
+            <h3>No applications yet</h3>
+            <p style="color:var(--muted);margin:8px 0 20px;">
+                Once students submit the admission form, their details will appear here.
+            </p>
+            <a href="{% url 'admissions' %}" class="btn btn-primary">Go to Admission Form</a>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

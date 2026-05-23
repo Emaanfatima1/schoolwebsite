@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Teachers — The Golden Academy{% endblock %}
+{% block content %}
+
+<div class="hero" style="background-image:url('{% static "images/about-school.png" %}');">
+    <span class="hero-badge">Our Faculty</span>
+    <h1>Meet Our Teachers</h1>
+    <p>Dedicated educators shaping the next generation.</p>
+</div>
+
+<div class="grid">
+{% for teacher in teachers %}
+<div class="card teacher-card">
+    {% if teacher.photo %}
+        <img src="{{ teacher.photo.url }}" alt="{{ teacher.name }}" class="teacher-photo">
+    {% else %}
+        <div class="teacher-avatar">{{ teacher.name|first }}</div>
+    {% endif %}
+    <h3>{{ teacher.name }}</h3>
+    <p class="teacher-role">{{ teacher.designation }}</p>
+    <span class="badge badge-gold">{{ teacher.department }}</span>
+    {% if teacher.bio %}
+    <p style="color:var(--muted);font-size:0.88rem;margin-top:10px;">{{ teacher.bio|truncatechars:100 }}</p>
+    {% endif %}
+    {% if teacher.email %}
+    <p style="font-size:0.85rem;margin-top:8px;">📧 {{ teacher.email }}</p>
+    {% endif %}
+</div>
+{% empty %}
+<div class="card" style="grid-column:1/-1;text-align:center;padding:60px 28px;">
+    <div style="font-size:3rem;margin-bottom:16px;">👩‍🏫</div>
+    <h3>Teachers coming soon</h3>
+    <p style="color:var(--muted);margin:8px 0 20px;">Add teachers from the admin panel.</p>
+    <a href="/admin/website/teacher/add/" class="btn btn-primary">Add Teacher →</a>
+</div>
+{% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admissions — The Golden Academy{% endblock %}
+
+{% block content %}
+
+<div class="hero" style="background-image:url('{% static "images/admissions-banner.png" %}');">
+    <span class="hero-badge">2026 Session</span>
+    <h1>Admissions Open</h1>
+    <p>Apply now — limited seats available for Grades 6–10.</p>
+</div>
+
+<div class="card form-wrapper">
+    <h2 style="margin-top:0;border:none;font-size:1.5rem;">Application Form</h2>
+    <p style="color:var(--muted);margin-bottom:28px;font-size:0.95rem;">
+        Fill in the details below and our admissions team will contact you within 2 working days.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;">
+            Submit Application →
+        </button>
+    </form>
+</div>
+
+{% endblock %}
